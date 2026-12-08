@@ -1,7 +1,8 @@
 -- ClaudeMailbox: run Lua snippets dropped into a local folder, write back the result.
 --
--- Written for grandMA3 2.3 (Lua 5.4, full standard libraries). 2.5 changed the Lua
--- environment, so check the self-test before trusting this on anything newer.
+-- Written for grandMA3 2.3 and confirmed on 2.4.2 (both Lua 5.4, full standard libraries).
+-- 2.5 moved to Lua 5.5 and has its own build, ClaudeMailbox25. 2.3 and 2.4 share this
+-- mailbox, so run this plugin in only one of them at a time.
 --
 --   Plugin "ClaudeMailbox"             start, or stop if running
 --   Plugin "ClaudeMailbox" "start"     start with no confirmation

@@ -104,7 +104,7 @@ if ($code -ne 0) { throw "Could not write .mcp.json" }
 Write-Host "Wrote $(Join-Path $Repo '.mcp.json')"
 
 Write-Step "Plugin status"
-foreach ($box in @(@{ Name = "2.5 (ClaudeMailbox25)"; Value = "v25" }, @{ Name = "2.3 (ClaudeMailbox)"; Value = "" })) {
+foreach ($box in @(@{ Name = "2.5 (ClaudeMailbox25)"; Value = "v25" }, @{ Name = "2.3/2.4 (ClaudeMailbox)"; Value = "" })) {
     $env:MA3_MAILBOX = $box.Value
     $status = & $Python (Join-Path $Mailbox "ma3.py") status 2>&1 | Select-Object -First 1
     Write-Host ("  {0}: {1}" -f $box.Name, $status)
@@ -114,7 +114,7 @@ Remove-Item Env:MA3_MAILBOX -ErrorAction SilentlyContinue
 Write-Host @"
 
 Done. In grandMA3 onPC:
-  1. In the Plugins pool, import ClaudeMailbox25 (2.5) or ClaudeMailbox (2.3).
+  1. In the Plugins pool, import ClaudeMailbox25 (2.5) or ClaudeMailbox (2.3/2.4).
      If it was imported before, stop it and re-import so MA picks up the new Lua.
   2. On the command line: Plugin "ClaudeMailbox25" "start"   (or "confirm" to approve each request)
 Then restart Claude Code in this folder so it loads .mcp.json.

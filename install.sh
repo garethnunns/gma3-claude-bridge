@@ -68,11 +68,11 @@ EOF
 echo "Wrote $REPO/.mcp.json"
 
 step "Plugin status"
-echo "  2.5 (ClaudeMailbox25): $(MA3_MAILBOX=v25 "$PYTHON" "$MAILBOX/ma3.py" status 2>&1 | head -n 1 || true)"
-echo "  2.3 (ClaudeMailbox):   $("$PYTHON" "$MAILBOX/ma3.py" status 2>&1 | head -n 1 || true)"
+echo "  2.5 (ClaudeMailbox25):   $(MA3_MAILBOX=v25 "$PYTHON" "$MAILBOX/ma3.py" status 2>&1 | head -n 1 || true)"
+echo "  2.3/2.4 (ClaudeMailbox): $("$PYTHON" "$MAILBOX/ma3.py" status 2>&1 | head -n 1 || true)"
 
 printf '\n\033[32m%s\033[0m\n' "Done. In grandMA3 onPC:
-  1. In the Plugins pool, import ClaudeMailbox25 (2.5) or ClaudeMailbox (2.3).
+  1. In the Plugins pool, import ClaudeMailbox25 (2.5) or ClaudeMailbox (2.3/2.4).
      If it was imported before, stop it and re-import so MA picks up the new Lua.
   2. On the command line: Plugin \"ClaudeMailbox25\" \"start\"   (or \"confirm\" to approve each request)
 Then restart Claude Code in this folder so it loads .mcp.json."

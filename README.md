@@ -11,7 +11,7 @@ plugin, running inside MA, picks it up, runs it and writes the result to
 
 | File | What it is |
 | --- | --- |
-| `ClaudeMailbox.lua` / `.xml` | Plugin for grandMA3 2.3 (Lua 5.4). Mailbox: `claude_mailbox/` |
+| `ClaudeMailbox.lua` / `.xml` | Plugin for grandMA3 2.3 and 2.4 (Lua 5.4). Mailbox: `claude_mailbox/` |
 | `ClaudeMailbox25.lua` / `.xml` | Plugin for grandMA3 2.5 (Lua 5.5). Mailbox: `claude_mailbox/v25/` |
 | `claude_mailbox/ma3.py` | Command-line client: `status`, `run` |
 | `claude_mailbox/ma3_mcp.py` | MCP server for Claude Code: `run_lua`, `list_pool`, `dump_object`, `move_object` |
@@ -19,7 +19,8 @@ plugin, running inside MA, picks it up, runs it and writes the result to
 | `install.ps1` / `install.cmd` / `install.sh` | Installers for Windows and macOS; they also write `.mcp.json` (untracked), which registers the MCP server for both MA versions |
 | `ReaperBridge.xml` | Separate ReaperBridge plugin build |
 
-Each MA version has its own mailbox, so 2.3 and 2.5 can run side by side.
+2.5 has its own mailbox, so it can run side by side with 2.3 or 2.4. Those two share a
+mailbox, so run the plugin in only one of them at a time.
 
 ## Safety
 

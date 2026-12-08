@@ -1,6 +1,6 @@
 # Setup
 
-Needs macOS or Windows, grandMA3 onPC 2.3 or 2.5, and Python 3 (standard library only).
+Needs macOS or Windows, grandMA3 onPC 2.3, 2.4 or 2.5, and Python 3 (standard library only).
 
 The plugins and the Python client meet in a mailbox folder inside the MA library:
 
@@ -81,7 +81,7 @@ foreach ($d in "requests","responses","archive","v25\requests","v25\responses","
 
 ## 4. Import and start the plugin in MA
 
-In the Plugins pool, import `ClaudeMailbox` (2.3) or `ClaudeMailbox25` (2.5). Then
+In the Plugins pool, import `ClaudeMailbox` (2.3 or 2.4) or `ClaudeMailbox25` (2.5). Then
 on the command line:
 
 ```
@@ -96,6 +96,9 @@ Plugin "ClaudeMailbox" "start"
 | `Plugin "ClaudeMailbox" "stop"` | stop |
 
 For 2.5, use `ClaudeMailbox25` in place of `ClaudeMailbox`.
+
+2.3 and 2.4 both run `ClaudeMailbox` and share its mailbox, so start it in only one of
+them at a time. 2.5 has its own mailbox and can run alongside either.
 
 `Plugin "ClaudeMailbox"` with no argument stops the plugin if it's already running.
 Use `"start"` or `"confirm"` so you don't stop it by accident.
@@ -139,7 +142,7 @@ breaks. Pipe the snippet in instead:
 ## 6. Claude Code
 
 Open Claude Code in the repo. It reads `.mcp.json` there, which registers
-`grandma3` (2.3) and `grandma3-25` (2.5). The paths in it differ on every machine,
+`grandma3` (2.3/2.4) and `grandma3-25` (2.5). The paths in it differ on every machine,
 so git doesn't track it: the installer writes it. By hand, create it with `command`
 set to your Python and the script path set to `ma3_mcp.py` in your MA plugins folder:
 

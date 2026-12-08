@@ -1,6 +1,6 @@
 -- ClaudeMailbox25: run Lua snippets dropped into a local folder, write back the result.
 --
--- The grandMA3 2.5 build (Lua 5.5). ClaudeMailbox.lua remains the 2.3 build (Lua 5.4).
+-- The grandMA3 2.5 build (Lua 5.5). ClaudeMailbox.lua remains the 2.3/2.4 build (Lua 5.4).
 -- Every MA version shares this plugins folder and two can run at once, so each build
 -- has its own mailbox folder. With a shared one, starting either would stop the other,
 -- and a snippet could run in the wrong show.

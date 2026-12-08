@@ -9,7 +9,7 @@
 Prints the response JSON. Exit code 0 if the request ran cleanly, 1 if it failed
 or was refused, 2 if no response arrived.
 
-Talks to the 2.3 plugin by default. Set MA3_MAILBOX=v25 for the 2.5 plugin.
+Talks to the 2.3/2.4 plugin by default. Set MA3_MAILBOX=v25 for the 2.5 plugin.
 """
 import argparse
 import json
